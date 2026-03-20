@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Wedding of Nadaa & Rais</title>
+
+<style>
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  background: #f5f5f5;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.section img {
+  width: 100%;
+  display: block;
+}
+
+.rsvp {
+  position: relative;
+}
+
+.form {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+.form button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 20px;
+  background: black;
+  color: white;
+}
+
+#status {
+  position: absolute;
+  top: 80%;
+  width: 100%;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="section"><img src="Basmalah.png"></div>
+  <div class="section"><img src="Cover.png"></div>
+  <div class="section"><img src="Nadaa.png"></div>
+  <div class="section"><img src="Rais.png"></div>
+  <div class="section"><img src="Acara.png"></div>
+
+  <div class="section rsvp">
+    <img src="RSVP.png">
+
+    <form id="form" class="form">
+      <input type="text" name="nama" placeholder="Nama" required>
+
+      <select name="kehadiran">
+        <option>Hadir</option>
+        <option>Tidak Hadir</option>
+      </select>
+
+      <textarea name="ucapan" placeholder="Ucapan"></textarea>
+
+      <button type="submit">Kirim 💌</button>
+    </form>
+
+    <p id="status"></p>
+  </div>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const data = {
+    nama: this.nama.value,
+    kehadiran: this.kehadiran.value,
+    ucapan: this.ucapan.value
+  };
+
+  await fetch("https://script.google.com/macros/s/AKfycbzJj7Nkw3vEuViPBifZqGLqEoeads6fUlNZ9x5_jWKMZqe1pOWHcZdhqZ0N5HKJTg/exec", {
+    method: "POST",
+    body: JSON.stringify(data)
+  });
+
+  document.getElementById("status").innerText =
+    "Terima kasih, kehadiran dan doa Anda sangat berarti 🤍";
+
+  this.reset();
+});
+</script>
+
+</body>
+</html>
